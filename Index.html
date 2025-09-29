@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Egyirányú és kétirányú kommunikáció</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #333;
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    nav .logo {
+      font-weight: 700;
+      font-size: 20px;
+      color: #1e3c72;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ff6b6b;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      height: 80vh;
+      background: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+      flex-direction: column;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 54px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 30px;
+    }
+
+    .hero button {
+      background: linear-gradient(135deg, #1e3c72, #4cafef);
+      color: #fff;
+      padding: 14px 36px;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .hero button:hover {
+      background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+      transform: scale(1.05);
+    }
+
+    /* SECTIONS */
+    section {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 32px;
+      font-weight: 700;
+      color: #1e3c72;
+      position: relative;
+    }
+
+    h2::after {
+      content: "";
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #4cafef, #ff6b6b);
+      display: block;
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+    }
+
+    .card img {
+      max-width: 90px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: #ff6b6b;
+      font-weight: 600;
+    }
+
+    /* SLIDESHOW */
+    .slide {
+      background: #f5f7fa;
+      border-radius: 14px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+    }
+
+    .slide h3 {
+      color: #1e3c72;
+      font-weight: 600;
+      font-size: 24px;
+    }
+
+    .slide img {
+      max-width: 140px;
+      margin: 20px auto;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .buttons button {
+      background: linear-gradient(135deg, #1e3c72, #4cafef);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .buttons button:hover {
+      background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+      transform: scale(1.05);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1e3c72;
+      color: #fff;
+      text-align: center;
+      padding: 25px;
+      margin-top: 60px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Kommunikáció a Csapatban</div>
+    <ul>
+      <li><a href="#fogalmak">Fogalmak</a></li>
+      <li><a href="#peldak">Példák</a></li>
+      <li><a href="#slideshow">Slideshow</a></li>
+      <li><a href="#osszefoglalas">Összegzés</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Egyirányú és kétirányú kommunikáció</h1>
+    <p>Agilis meetingek példáin keresztül</p>
+    <button onclick="document.getElementById('fogalmak').scrollIntoView({behavior:'smooth'})">Tudj meg többet</button>
+  </div>
+
+  <!-- FOGALMAK -->
+  <section id="fogalmak">
+    <h2>Fogalmak</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3039/3039403.png" alt="">
+        <h3>Egyirányú kommunikáció</h3>
+        <p>Az üzenet csak egy irányba halad. Példa: vezető → csapat, nincs visszajelzés.</p>
+      </div>
+      <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/4228/4228643.png" alt="">
+        <h3>Kétirányú kommunikáció</h3>
+        <p>Az információ oda-vissza áramlik. Példa: közös megbeszélések, standup meetingek.</p>
+      </div>
+    </div>
+  </section>
+
+   <section id="peldak">
+  <h2>Példák agilis meetingekből</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png" alt="Daily Standup ikon">
+      <h3>Daily Standup</h3>
+      <p><strong>Mire jó:</strong> Gyors tájékoztatás a napi feladatokról, akadályok feltárása.</p>
+      <p><strong>Hol találkozhatunk:</strong> Fejlesztői csapatoknál, irodai projektekben.</p>
+      <p><strong>Kik használják:</strong> Fejlesztők, scrum masterek, projektmenedzserek.</p>
+      <p><strong>Kommunikáció típusa:</strong> Kétirányú, ha mindenki aktívan részt vesz.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/747/747310.png" alt="Sprint Planning ikon">
+      <h3>Sprint Planning</h3>
+      <p><strong>Mire jó:</strong> A következő sprint feladatainak meghatározása, priorizálás.</p>
+      <p><strong>Hol találkozhatunk:</strong> Szoftverfejlesztő csapatoknál, agilis környezetben.</p>
+      <p><strong>Kik használják:</strong> Product Owner, fejlesztők, scrum master.</p>
+      <p><strong>Kommunikáció típusa:</strong> Egyirányú, ha a PO csak bemutatja; kétirányú, ha a csapat kérdez és javasol.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/942/942748.png" alt="Review ikon">
+      <h3>Review / Demo</h3>
+      <p><strong>Mire jó:</strong> Elkészült funkciók bemutatása, visszajelzés gyűjtése.</p>
+      <p><strong>Hol találkozhatunk:</strong> Ügyfél prezentációk, csapaton belüli review meetingek.</p>
+      <p><strong>Kik használják:</strong> Fejlesztők, termékmenedzserek, ügyfelek.</p>
+      <p><strong>Kommunikáció típusa:</strong> Egyirányú, ha csak bemutatás; kétirányú, ha visszajelzést adnak.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Retrospektív ikon">
+      <h3>Retrospektív</h3>
+      <p><strong>Mire jó:</strong> A múlt sprint értékelése, problémák feltárása, fejlesztési ötletek gyűjtése.</p>
+      <p><strong>Hol találkozhatunk:</strong> Scrum keretrendszerben, csapatmegbeszélések során.</p>
+      <p><strong>Kik használják:</strong> Minden csapattag, scrum master.</p>
+      <p><strong>Kommunikáció típusa:</strong> Kétirányú – mindenki elmondhatja a véleményét, javaslatokat tehet.</p>
+    </div>
+  </div>
+</section>
+
+
+  <!-- SLIDESHOW -->
+  <section id="slideshow">
+    <h2>Slideshow</h2>
+    <div class="slide">
+      <h3 id="title">Egyirányú kommunikáció</h3>
+      <p id="content">Az üzenet csak egy irányban halad. Példa: vezető e-mailben kiadja a feladatot.</p>
+      <img id="image" src="https://cdn-icons-png.flaticon.com/512/3039/3039403.png" alt="">
+      <div class="buttons">
+        <button onclick="prevSlide()">⬅ Előző</button>
+        <button onclick="nextSlide()">Következő ➡</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÖSSZEGZÉS -->
+  <section id="osszefoglalas">
+    <h2>Összegzés</h2>
+    <p style="text-align:center; max-width:800px; margin:auto; font-size:18px;">
+      A hatékony fejlesztőcsapat kulcsa a kétirányú kommunikáció.  
+      Az egyirányú gyors, de félreértésekhez vezethet.  
+      A kétirányú biztosítja a közös megértést és az együttműködést.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Készült: Agilis kommunikáció bemutató</p>
+  </footer>
+
+  <script>
+    const slides = [
+      {
+        title: "Egyirányú kommunikáció",
+        content: "Az üzenet csak egy irányban halad. Példa: vezető → csapat.",
+        image: "https://cdn-icons-png.flaticon.com/512/3039/3039403.png"
+      },
+      {
+        title: "Kétirányú kommunikáció",
+        content: "Az információ oda-vissza áramlik. Példa: daily standupon közös megbeszélés.",
+        image: "https://cdn-icons-png.flaticon.com/512/4228/4228643.png"
+      },
+      {
+        title: "Sprint Planning",
+        content: "Egyirányú, ha csak backlog bemutatás. Kétirányú, ha csapat kérdez és tervez.",
+        image: "https://cdn-icons-png.flaticon.com/512/2760/2760610.png"
+      },
+      {
+        title: "Retrospektív",
+        content: "Mindenki elmondhatja a véleményét, közös döntések születnek.",
+        image: "https://cdn-icons-png.flaticon.com/512/1006/1006555.png"
+      }
+    ];
+
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      document.getElementById("title").textContent = slides[index].title;
+      document.getElementById("content").textContent = slides[index].content;
+      document.getElementById("image").src = slides[index].image;
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+  </script>
+</body>
+</html>
